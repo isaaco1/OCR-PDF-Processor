@@ -1,0 +1,45 @@
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+
+# --------------------
+# Logs & runtime output
+# --------------------
+logs/
+*.log
+
+# --------------------
+# OCR / Processing data (SENSITIVE)
+# --------------------
+data/inputs/
+data/outputs/
+data/processed/
+data/tmp/
+data/**/*.json
+data/**/*.pdf
+data/**/*.txt
+
+# Allow safe samples only
+!data/sample_inputs/
+!data/sample_inputs/**
+
+# --------------------
+# OS / Editor
+# --------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --------------------
+# Test artefacts
+# --------------------
+.coverage
+.pytest_cache/
