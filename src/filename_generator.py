@@ -34,6 +34,7 @@ class FilenameGenerator:
             return ''
         cleaned = str(value).replace(' ', '_')
         cleaned = cls._invalid_char_pattern.sub('_', cleaned)
+        cleaned = re.sub(r'_{3,}', '__', cleaned)
         return cleaned.strip('_')
 
     @staticmethod
