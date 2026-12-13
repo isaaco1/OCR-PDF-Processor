@@ -1,11 +1,11 @@
 from pathlib import Path
-import json
 import logging
 
 from src.company_assigner import CompanyAssigner
 from src.filename_generator import FilenameGenerator
 from src.log_manager import LogManager
 from src.utils.settings import INTERNAL_COMPANIES
+from src.utils.json_handler import load_json, validate_json_structure
 
 class OCRProcessor:
     def __init__(self, json_file_path):
@@ -14,12 +14,10 @@ class OCRProcessor:
         self.load_json()
 
     def load_json(self):
-        if Path(self.json_file_path).is_file():
-            with open(self.json_file_path, 'r') as file:
-                self.data = json.load(file)
-        else:
-            logging.error(f"File not found: {self.json_file_path}")
-            raise FileNotFoundError(f"File not found: {self.json_file_path}")
+        self.data = load_json(self.json_file_path)
+        if not validate_json_structure(self.data):
+            self.data = None
+            raise ValueError("Invalid OCR metadata: company_name, document_title and date must be non-empty strings (maximum 1024 characters each).")
 
     def extract_data(self):
         if self.data is None:
@@ -39,7 +37,7 @@ class OCRProcessor:
         extracted_data = self.extract_data()
         if extracted_data:
             # Implement further processing logic here
-            logging.info(f"Processed data: {extracted_data}")
+            logging.info("OCR document metadata extracted successfully")
             return extracted_data
         return None
 
@@ -78,5 +76,5 @@ def process_json_files(json_file_path):
     log_manager = LogManager()
     log_manager.log_entry(filename, "success")
 
-    logging.info(f"Processed {path} -> {filename}")
+    logging.info("OCR file processed successfully")
     return {"original_path": str(path), "filename": filename, "company": resolved_company}
