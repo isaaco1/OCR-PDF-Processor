@@ -51,13 +51,14 @@ def _build_company_map():
     return alias_map
 
 
-def process_json_files(json_file_path):
+def suggest_json_file(json_file_path):
+    """Return a suggested filename and company without writing documents or logs."""
     path = Path(json_file_path)
-    if not path.exists():
+    if not path.is_file():
         raise FileNotFoundError(f"JSON file not found: {path}")
 
     processor = OCRProcessor(path)
-    extracted = processor.process()
+    extracted = processor.extract_data()
     if not extracted:
         raise ValueError("No extractable data found in JSON file.")
 
@@ -73,8 +74,12 @@ def process_json_files(json_file_path):
     generator = FilenameGenerator()
     filename = generator.generate_filename(payload)
 
-    log_manager = LogManager()
-    log_manager.log_entry(filename, "success")
-
-    logging.info("OCR file processed successfully")
     return {"original_path": str(path), "filename": filename, "company": resolved_company}
+
+
+def process_json_files(json_file_path):
+    result = suggest_json_file(json_file_path)
+    log_manager = LogManager()
+    log_manager.log_entry(result["filename"], "success")
+    logging.info("OCR file processed successfully")
+    return result
