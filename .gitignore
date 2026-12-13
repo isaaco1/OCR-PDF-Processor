@@ -1,45 +1,62 @@
-# --------------------
-# Python
-# --------------------
+# Python and local environment
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.env
+*.py[cod]
 .venv/
 venv/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
 
-# --------------------
-# Logs & runtime output
-# --------------------
+# Runtime output and confidential document data (all locations)
 logs/
+output/
+outputs/
+inputs/
+processed/
+tmp/
 *.log
+*.pdf
+*.json
+*.jsonl
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.txt
+*.doc
+*.docx
+*.zip
+*.7z
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
 
-# --------------------
-# OCR / Processing data (SENSITIVE)
-# --------------------
-data/inputs/
-data/outputs/
-data/processed/
-data/tmp/
-data/**/*.json
-data/**/*.pdf
-data/**/*.txt
+# Deny new data by default. Only the three existing synthetic fixtures are allowed.
+/data/*
+!/data/sample_inputs/
+/data/sample_inputs/*
+!/data/sample_inputs/valid_sample.json
+!/data/sample_inputs/invalid_json.json
+!/data/sample_inputs/invalid_structure.json
+!/requirements.txt
 
-# Allow safe samples only
-!data/sample_inputs/
-!data/sample_inputs/**
-
-# --------------------
-# OS / Editor
-# --------------------
+# OS, editors and test artifacts
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# --------------------
-# Test artefacts
-# --------------------
 .coverage
 .pytest_cache/

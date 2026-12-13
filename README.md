@@ -1,65 +1,45 @@
 # OCR PDF Processor
 
-## Overview
-The OCR PDF Processor is a desktop application designed to process OCR-generated JSON files from PDF documents. It provides a user-friendly interface for managing file processing, including filename generation, company folder assignment, and human confirmation.
+A Python desktop prototype for organising metadata from OCR-generated JSON documents. It currently demonstrates filename generation, company-name mapping and human confirmation using synthetic sample files. It does not perform OCR or upload documents to an external service.
 
-## Features
-- **Filename Generation**: Automatically generates consistent filenames based on a defined convention using data extracted from JSON files.
-- **Company Folder Assignment**: Maps observed company names to canonical internal company names, ensuring organized file storage.
-- **Human Confirmation**: Presents a confirmation dialog for users to verify actions such as renaming or moving files.
-- **Logging**: Maintains a log of processed files, supporting both CSV and SQLite formats for easy tracking and auditing.
+## Current functionality
 
-## Project Structure
-```
-ocr-pdf-processor
-├── src
-│   ├── main.py                # Entry point of the application
-│   ├── ocr_processor.py        # Core logic for processing JSON files
-│   ├── filename_generator.py    # Generates consistent filenames
-│   ├── company_assigner.py      # Manages company name mappings
-│   ├── log_manager.py           # Handles logging of processed files
-│   ├── gui
-│   │   ├── app.py              # Initializes the GUI application
-│   │   └── components
-│   │       ├── confirmation_dialog.py  # User confirmation dialog
-│   │       └── file_list_view.py       # Displays list of files to process
-│   └── utils
-│       ├── json_handler.py      # Functions for loading and parsing JSON
-│       └── settings.py          # Configuration settings
-├── data
-│   └── sample_inputs            # Sample input files for testing
-├── logs                          # Directory for storing processing logs
-├── tests
-│   ├── test_filename_generator.py # Unit tests for filename generation
-│   └── test_json_handler.py      # Unit tests for JSON handling
-├── requirements.txt              # Project dependencies
-├── README.md                     # Project documentation
-└── .gitignore                    # Files to ignore in version control
+- Reads UTF-8 JSON (up to 10 MiB) and validates required metadata: `company_name`, `document_title` and `date` must be nonempty strings, each up to 1024 characters.
+- Maps observed company names to configured canonical names; unmatched names become `Unknown Company`.
+- Generates sanitised `.json` filenames and asks for confirmation before processing selected samples.
+- Records generated filenames, timestamps and status in a local CSV audit log.
+
+The GUI currently lists only the synthetic fixtures in `data/sample_inputs/`. It does not rename, move or write processed documents, perform PDF extraction, or support SQLite logging. These are not implemented in this prototype.
+
+## Getting started
+
+Requires Python 3 with Tkinter available. On some Linux distributions, install the OS package `python3-tk`. No third-party Python packages are required.
+
+```sh
+git clone https://github.com/isaaco1/OCR-PDF-Processor.git
+cd OCR-PDF-Processor
+python -m src.main
 ```
 
-## Installation
-1. Clone the repository:
-   ```
-   git clone <repository-url>
-   ```
-2. Navigate to the project directory:
-   ```
-   cd ocr-pdf-processor
-   ```
-3. Install the required dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+Run from the repository root. Select a synthetic sample and confirm processing. The intentionally invalid fixtures demonstrate error handling. The local CSV log is created in `logs/processed_files.csv`.
 
-## Usage
-1. Run the application:
-   ```
-   python src/main.py
-   ```
-2. Load your OCR-generated JSON files and follow the prompts in the GUI to process them.
+## Tests
 
-## Contributing
-Contributions are welcome! Please submit a pull request or open an issue for any enhancements or bug fixes.
+```sh
+python -m unittest discover -s tests -v
+```
 
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
+## Confidential documents
+
+Keep real input documents, extracted data, outputs and logs outside the Git working tree. Never replace the synthetic fixtures with real records. The application does not write document contents to Python INFO logs, but generated filenames in the local audit log may still be sensitive. See [SECURITY.md](SECURITY.md) for handling guidance and limitations.
+
+## Project layout
+
+- `src/`: application, processing helpers and Tkinter GUI
+- `data/sample_inputs/`: synthetic test fixtures only
+- `tests/`: standard-library unit and regression tests
+- `requirements.txt`: dependency information
+
+## Licence
+
+The previous README referred to MIT, but no licence file is currently included. Licensing terms should be confirmed by the repository owner before redistribution or commercial reuse.
