@@ -1,6 +1,6 @@
 # OCR PDF Processor
 
-A Python desktop prototype for organising metadata from OCR-generated JSON documents. It currently demonstrates filename generation, company-name mapping and human confirmation using synthetic sample files. It does not perform OCR or upload documents to an external service.
+A Python desktop and command-line prototype for organising metadata from OCR-generated JSON documents. It currently demonstrates filename generation, company-name mapping and human confirmation using synthetic sample files. It does not perform OCR or upload documents to an external service.
 
 ## Further development and enquiries
 
@@ -27,6 +27,18 @@ python -m src.main
 
 Run from the repository root. Select a synthetic sample and confirm processing. The intentionally invalid fixtures demonstrate error handling. The local CSV log is created in `logs/processed_files.csv`.
 
+## Command-line and AI agent use
+
+The desktop interface is optional. To obtain a read-only filename and company suggestion for an existing OCR JSON file:
+
+```sh
+python -B -m src.cli data/sample_inputs/valid_sample.json
+```
+
+The CLI returns JSON and does not write audit logs, move files or modify documents. Use `python3` where appropriate. Unlike the GUI, the CLI accepts a user-selected JSON path and does not require Tkinter. Unmatched companies require review; the bundled mapping is illustrative.
+
+For a compatible AI agent, use [SKILL.md](SKILL.md) together with the bundled `src/` code. Run from the repository/skill root. If your agent requires a matching directory name, use `ocr-pdf-processor`. Follow its skill installation instructions.
+
 ## Tests
 
 ```sh
@@ -39,7 +51,7 @@ Keep real input documents, extracted data, outputs and logs outside the Git work
 
 ## Project layout
 
-- `src/`: application, processing helpers and Tkinter GUI
+- `src/`: shared processing helpers, CLI and Tkinter GUI
 - `data/sample_inputs/`: synthetic test fixtures only
 - `tests/`: standard-library unit and regression tests
 - `requirements.txt`: dependency information
