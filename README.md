@@ -2,6 +2,10 @@
 
 A Python desktop prototype for organising metadata from OCR-generated JSON documents. It currently demonstrates filename generation, company-name mapping and human confirmation using synthetic sample files. It does not perform OCR or upload documents to an external service.
 
+## Further development and enquiries
+
+This public repository represents an early prototype. We have since developed the tool further. If you are interested in further development, custom integrations or collaboration, please contact the [repository owner](https://github.com/isaaco1) via GitHub. For general enquiries, you can also open a GitHub issue. Please do not post confidential documents or business information in public issues.
+
 ## Current functionality
 
 - Reads UTF-8 JSON (up to 10 MiB) and validates required metadata: `company_name`, `document_title` and `date` must be nonempty strings, each up to 1024 characters.
