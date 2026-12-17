@@ -58,4 +58,4 @@ Keep real input documents, extracted data, outputs and logs outside the Git work
 
 ## Licence
 
-The previous README referred to MIT, but no licence file is currently included. Licensing terms should be confirmed by the repository owner before redistribution or commercial reuse.
+This public prototype is available under the [MIT License](LICENSE). Copyright (c) 2026 Isaac Orzech.
